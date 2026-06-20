@@ -1,0 +1,14 @@
+# Configuración mínima de Supabase CLI para CrediAyudarte CRM.
+project_id = "crediayudarte-crm"
+
+[db]
+major_version = 15
+
+[functions.certs-expiry]
+verify_jwt = false
+
+[functions.followups-scanner]
+verify_jwt = false
+
+[functions.notify]
+verify_jwt = false

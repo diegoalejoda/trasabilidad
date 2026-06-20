@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-green: #8db336;
+  --color-green-dark: #70a63b;
+  --color-yellow: #f1cf00;
+  --color-blue-gray: #bac6d3;
+  --color-light: #edeef0;
+  --color-dark: #5b5b5f;
+  --color-text: #7a7a7a;
+  --color-ink: #333333;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-light/40 text-brand-text antialiased;
+    font-feature-settings: "kern";
+  }
+  h1, h2, h3, h4 {
+    @apply font-sans font-black text-brand-dark;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  /* Botones (marca CrediAyudarte) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-bold text-sm
+           rounded-pill border-2 border-transparent px-7 py-3 transition-all whitespace-nowrap
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-[0.8rem] rounded-brand-sm;
+  }
+  .btn-primary {
+    @apply bg-brand-green text-white shadow-green-glow hover:bg-brand-greenDark
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply bg-transparent text-brand-dark border-brand-blueGray
+           hover:bg-brand-blueGray hover:text-white;
+  }
+  .btn-light {
+    @apply bg-white text-brand-greenDark hover:bg-brand-yellow hover:text-brand-dark;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-brand-text hover:bg-brand-light hover:text-brand-dark border-transparent;
+  }
+  .btn-danger {
+    @apply bg-[#E0653A] text-white hover:opacity-90;
+  }
+
+  /* Tarjetas */
+  .card {
+    @apply bg-white rounded-brand border border-brand-blueGray/30 shadow-soft;
+  }
+  .card-pad {
+    @apply p-6;
+  }
+
+  /* Eyebrow (kicker) */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-slab font-bold text-[0.78rem]
+           uppercase tracking-[0.12em] text-brand-green;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block w-7 h-[3px] rounded bg-brand-yellow;
+  }
+
+  /* Inputs */
+  .input,
+  .select,
+  .textarea {
+    @apply w-full font-sans text-[0.95rem] px-4 py-2.5 rounded-brand-sm bg-white text-brand-ink
+           border-2 border-brand-light outline-none transition-all
+           placeholder:text-brand-text/60
+           focus:border-brand-green focus:ring-4 focus:ring-brand-green/15;
+  }
+  .label {
+    @apply block font-bold text-[0.85rem] text-brand-dark mb-1.5;
+  }
+  .field-error {
+    @apply text-[0.78rem] font-medium text-[#E0653A] mt-1;
+  }
+
+  /* Badges de estado (píldora) */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-0.5 text-[0.7rem]
+           font-bold uppercase tracking-wide;
+  }
+  .badge-green {
+    @apply bg-brand-green/12 text-brand-greenDark;
+  }
+  .badge-yellow {
+    @apply bg-brand-yellow/20 text-[#956400];
+  }
+  .badge-blue {
+    @apply bg-brand-blueGray/25 text-[#41617a];
+  }
+  .badge-dark {
+    @apply bg-brand-dark/10 text-brand-dark;
+  }
+  .badge-red {
+    @apply bg-[#FDEBEC] text-[#9F2F2D];
+  }
+
+  /* KPI tipográfico (serif, como en la landing) */
+  .kpi-number {
+    @apply font-slab font-bold text-brand-green;
+  }
+}
+
+/* Respeto a usuarios con movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-ping-pulse {
+    animation: none !important;
+  }
+}
